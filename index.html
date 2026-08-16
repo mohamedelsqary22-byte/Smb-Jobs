@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SMB Group - التقديم على الوظائف</title>
+<title>SMB Group - Job Application</title>
 <style>
   :root{
     --bg:#F5F4F0; --surface:#FFFFFF; --border:#E4E1D8; --border2:#DCD8CC;
@@ -15,7 +15,7 @@
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:'Segoe UI', Tahoma, Arial, sans-serif;
-    direction:rtl; text-align:right;
+    direction:ltr; text-align:left;
   }
   .wrap{max-width:560px; margin:0 auto; padding:36px 20px 60px;}
   .header{text-align:center; margin-bottom:28px;}
@@ -55,7 +55,7 @@
   .footer-note{font-size:11.5px; text-align:center; color:#B3AF9F; margin-top:22px;}
   .spinner{
     display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,0.4);
-    border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-left:8px;
+    border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-right:8px;
   }
   @keyframes spin{ to{ transform:rotate(360deg);} }
 </style>
@@ -65,65 +65,65 @@
   <div class="header">
     <div class="logo-badge">SMB</div>
     <h1>SMB Group</h1>
-    <p class="subtitle">قدّم على الوظائف المتاحة لدينا</p>
+    <p class="subtitle">Apply for our open positions</p>
   </div>
 
   <div class="card">
     <form id="applyForm">
       <div class="field">
-        <label>الاسم بالكامل <span class="req">*</span></label>
-        <input type="text" name="fi-sender-fullName" required placeholder="مثال: أحمد محمد علي" />
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" name="fi-sender-fullName" required placeholder="e.g. John Smith" />
       </div>
 
       <div class="field">
-        <label>رقم التليفون <span class="req">*</span></label>
+        <label>Phone Number <span class="req">*</span></label>
         <input type="tel" name="fi-text-phone" required placeholder="01xxxxxxxxx" pattern="[0-9]{10,11}" />
       </div>
 
       <div class="field">
-        <label>الرقم القومي <span class="req">*</span></label>
-        <input type="text" name="fi-text-nationalId" required placeholder="14 رقم" pattern="[0-9]{14}" maxlength="14" />
-        <div class="hint">14 رقم بدون مسافات</div>
+        <label>National ID <span class="req">*</span></label>
+        <input type="text" name="fi-text-nationalId" required placeholder="14 digits" pattern="[0-9]{14}" maxlength="14" />
+        <div class="hint">14 digits, no spaces</div>
       </div>
 
       <div class="field">
-        <label>الوظيفة المتقدم لها <span class="req">*</span></label>
+        <label>Position Applying For <span class="req">*</span></label>
         <select name="fi-select-position" required>
-          <option value="" disabled selected>اختر الوظيفة</option>
-          <option>محاسب عام</option>
-          <option>سيلز مانجرز</option>
-          <option>مشرف مبيعات</option>
-          <option>سيلز إن دور</option>
-          <option>سيلز أوت دور</option>
-          <option>سكرتيرة</option>
-          <option>تلي سيلز</option>
-          <option>سيلز أدمن</option>
-          <option>مدير مخزن</option>
-          <option>عامل مخزن</option>
-          <option>سائق</option>
-          <option>جرافيك ديزاينر</option>
-          <option>مدير تسويق</option>
-          <option>سوشيال ميديا</option>
+          <option value="" disabled selected>Select a position</option>
+          <option>General Accountant</option>
+          <option>Sales Manager</option>
+          <option>Sales Supervisor</option>
+          <option>Sales Indoor</option>
+          <option>Sales Outdoor</option>
+          <option>Secretary</option>
+          <option>Telesales</option>
+          <option>Sales Admin</option>
+          <option>Warehouse Manager</option>
+          <option>Warehouse Worker</option>
+          <option>Driver</option>
+          <option>Graphic Designer</option>
+          <option>Marketing Manager</option>
+          <option>Social Media Specialist</option>
           <option>HR</option>
         </select>
       </div>
 
       <div class="field">
-        <label>رفع السيرة الذاتية (CV) <span class="req">*</span></label>
+        <label>Upload Your CV <span class="req">*</span></label>
         <div class="file-drop" id="fileDrop">
-          <span id="fileDropText">اضغط هنا لاختيار الملف (PDF أو Word)</span>
+          <span id="fileDropText">Click here to select a file (PDF or Word)</span>
           <input type="file" name="fi-file-resume" id="cvInput" accept=".pdf,.doc,.docx" required />
         </div>
-        <div class="hint">الحجم الأقصى 5 ميجا</div>
+        <div class="hint">Maximum size 5 MB</div>
       </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
 
       <div class="msg hidden" id="resultMsg"></div>
     </form>
   </div>
 
-  <p class="footer-note">بياناتك هتستخدم فقط لغرض التقديم على الوظيفة ولن يتم مشاركتها مع أي جهة خارجية</p>
+  <p class="footer-note">Your data will only be used for this job application and will not be shared with any third party.</p>
 </div>
 
 <script src="https://forminit.com/sdk/v1/forminit.js"></script>
@@ -144,7 +144,7 @@
       fileDropText.textContent = "✓ " + cvInput.files[0].name;
     } else {
       fileDrop.classList.remove("has-file");
-      fileDropText.textContent = "اضغط هنا لاختيار الملف (PDF أو Word)";
+      fileDropText.textContent = "Click here to select a file (PDF or Word)";
     }
   });
 
@@ -159,28 +159,28 @@
     resultMsg.classList.add("hidden");
 
     if (!FORM_ID || FORM_ID === "YOUR-FORM-ID-HERE") {
-      showMessage("err", "الفورم لسه محتاج إعداد Form ID من صاحب الموقع قبل ما يشتغل.");
+      showMessage("err", "The form still needs a Form ID from the site owner before it can work.");
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'جاري الإرسال<span class="spinner"></span>';
+    submitBtn.innerHTML = '<span class="spinner"></span>Submitting...';
 
     const formData = new FormData(form);
     const { data, error } = await forminit.submit(FORM_ID, formData);
 
     submitBtn.disabled = false;
-    submitBtn.textContent = "إرسال الطلب";
+    submitBtn.textContent = "Submit Application";
 
     if (error) {
-      showMessage("err", "حصل خطأ أثناء الإرسال: " + (error.message || "جرّب تاني"));
+      showMessage("err", "Something went wrong: " + (error.message || "please try again"));
       return;
     }
 
-    showMessage("ok", "تم إرسال طلبك بنجاح! هنتواصل معاك لو بياناتك مناسبة للوظيفة.");
+    showMessage("ok", "Your application has been submitted successfully! We'll contact you if your profile matches the role.");
     form.reset();
     fileDrop.classList.remove("has-file");
-    fileDropText.textContent = "اضغط هنا لاختيار الملف (PDF أو Word)";
+    fileDropText.textContent = "Click here to select a file (PDF or Word)";
   });
 </script>
 </body>
