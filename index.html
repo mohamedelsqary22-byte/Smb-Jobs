@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SMB Group - التقديم على الوظائف</title>
+<style>
+  :root{
+    --bg:#F5F4F0; --surface:#FFFFFF; --border:#E4E1D8; --border2:#DCD8CC;
+    --ink:#16232E; --muted:#9A9689; --muted2:#6B6B6B;
+    --gold:#C9A227; --green:#2F7A5C; --green-soft:#E7F3EE;
+    --red:#B54708; --red-soft:#FBEAE0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    direction:rtl; text-align:right;
+  }
+  .wrap{max-width:560px; margin:0 auto; padding:36px 20px 60px;}
+  .header{text-align:center; margin-bottom:28px;}
+  .logo-badge{
+    width:56px; height:56px; border-radius:14px; background:var(--ink);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 14px;
+    font-weight:800; color:var(--gold); font-size:20px;
+  }
+  h1{font-size:22px; margin:0 0 6px;}
+  .subtitle{font-size:14px; color:var(--muted2); margin:0;}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 22px;}
+  .field{margin-bottom:18px;}
+  label{font-size:13px; font-weight:600; display:block; margin-bottom:6px;}
+  .req{color:var(--red);}
+  input[type=text], input[type=tel], select{
+    width:100%; border:1px solid var(--border2); border-radius:9px; padding:11px 12px;
+    font-size:14px; font-family:inherit; color:var(--ink); background:#fff; outline:none;
+  }
+  input:focus, select:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,162,39,0.15); }
+  .file-drop{
+    border:1.5px dashed var(--border2); border-radius:9px; padding:18px; text-align:center;
+    cursor:pointer; font-size:13px; color:var(--muted2); position:relative;
+  }
+  .file-drop.has-file{ border-color:var(--green); background:var(--green-soft); color:var(--green); }
+  .file-drop input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .hint{font-size:11.5px; color:var(--muted); margin-top:5px;}
+  .submit-btn{
+    width:100%; background:var(--ink); color:#fff; border:none; border-radius:9px;
+    padding:13px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit;
+    margin-top:6px;
+  }
+  .submit-btn:disabled{ opacity:0.55; cursor:not-allowed; }
+  .msg{ border-radius:9px; padding:12px 14px; font-size:13.5px; margin-top:16px; }
+  .msg.hidden{ display:none; }
+  .msg.ok{ background:var(--green-soft); color:var(--green); }
+  .msg.err{ background:var(--red-soft); color:var(--red); }
+  .footer-note{font-size:11.5px; text-align:center; color:#B3AF9F; margin-top:22px;}
+  .spinner{
+    display:inline-block; width:14px; height:14px; border:2px solid rgba(255,255,255,0.4);
+    border-top-color:#fff; border-radius:50%; animation:spin 0.7s linear infinite; vertical-align:middle; margin-left:8px;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo-badge">SMB</div>
+    <h1>SMB Group</h1>
+    <p class="subtitle">قدّم على الوظائف المتاحة لدينا</p>
+  </div>
+
+  <div class="card">
+    <form id="applyForm">
+      <div class="field">
+        <label>الاسم بالكامل <span class="req">*</span></label>
+        <input type="text" name="fi-sender-fullName" required placeholder="مثال: أحمد محمد علي" />
+      </div>
+
+      <div class="field">
+        <label>رقم التليفون <span class="req">*</span></label>
+        <input type="tel" name="fi-text-phone" required placeholder="01xxxxxxxxx" pattern="[0-9]{10,11}" />
+      </div>
+
+      <div class="field">
+        <label>الرقم القومي <span class="req">*</span></label>
+        <input type="text" name="fi-text-nationalId" required placeholder="14 رقم" pattern="[0-9]{14}" maxlength="14" />
+        <div class="hint">14 رقم بدون مسافات</div>
+      </div>
+
+      <div class="field">
+        <label>الوظيفة المتقدم لها <span class="req">*</span></label>
+        <select name="fi-select-position" required>
+          <option value="" disabled selected>اختر الوظيفة</option>
+          <option>محاسب عام</option>
+          <option>سيلز مانجرز</option>
+          <option>مشرف مبيعات</option>
+          <option>سيلز إن دور</option>
+          <option>سيلز أوت دور</option>
+          <option>سكرتيرة</option>
+          <option>تلي سيلز</option>
+          <option>سيلز أدمن</option>
+          <option>مدير مخزن</option>
+          <option>عامل مخزن</option>
+          <option>سائق</option>
+          <option>جرافيك ديزاينر</option>
+          <option>مدير تسويق</option>
+          <option>سوشيال ميديا</option>
+          <option>HR</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>رفع السيرة الذاتية (CV) <span class="req">*</span></label>
+        <div class="file-drop" id="fileDrop">
+          <span id="fileDropText">اضغط هنا لاختيار الملف (PDF أو Word)</span>
+          <input type="file" name="fi-file-resume" id="cvInput" accept=".pdf,.doc,.docx" required />
+        </div>
+        <div class="hint">الحجم الأقصى 5 ميجا</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+
+      <div class="msg hidden" id="resultMsg"></div>
+    </form>
+  </div>
+
+  <p class="footer-note">بياناتك هتستخدم فقط لغرض التقديم على الوظيفة ولن يتم مشاركتها مع أي جهة خارجية</p>
+</div>
+
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
+<script>
+  const FORM_ID = 'YOUR-FORM-ID-HERE'; // ← هيتم استبداله بالـ Form ID بتاعك
+
+  const forminit = new Forminit();
+  const form = document.getElementById("applyForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const resultMsg = document.getElementById("resultMsg");
+  const cvInput = document.getElementById("cvInput");
+  const fileDrop = document.getElementById("fileDrop");
+  const fileDropText = document.getElementById("fileDropText");
+
+  cvInput.addEventListener("change", () => {
+    if (cvInput.files.length) {
+      fileDrop.classList.add("has-file");
+      fileDropText.textContent = "✓ " + cvInput.files[0].name;
+    } else {
+      fileDrop.classList.remove("has-file");
+      fileDropText.textContent = "اضغط هنا لاختيار الملف (PDF أو Word)";
+    }
+  });
+
+  function showMessage(type, text) {
+    resultMsg.classList.remove("hidden", "ok", "err");
+    resultMsg.classList.add(type);
+    resultMsg.textContent = text;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    resultMsg.classList.add("hidden");
+
+    if (!FORM_ID || FORM_ID === "YOUR-FORM-ID-HERE") {
+      showMessage("err", "الفورم لسه محتاج إعداد Form ID من صاحب الموقع قبل ما يشتغل.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'جاري الإرسال<span class="spinner"></span>';
+
+    const formData = new FormData(form);
+    const { data, error } = await forminit.submit(FORM_ID, formData);
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "إرسال الطلب";
+
+    if (error) {
+      showMessage("err", "حصل خطأ أثناء الإرسال: " + (error.message || "جرّب تاني"));
+      return;
+    }
+
+    showMessage("ok", "تم إرسال طلبك بنجاح! هنتواصل معاك لو بياناتك مناسبة للوظيفة.");
+    form.reset();
+    fileDrop.classList.remove("has-file");
+    fileDropText.textContent = "اضغط هنا لاختيار الملف (PDF أو Word)";
+  });
+</script>
+</body>
+</html>
